@@ -7,9 +7,19 @@ services:
     environment:
       DATA_FILE: /data/export.bin
       BLOCK_SIZE: "128"
+      MERGE_WINDOW_MS: "5"
     volumes:
       - nfsdata:/data
     restart: unless-stopped
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/stats', timeout=2)"
+      interval: 10s
+      timeout: 3s
+      retries: 3
 
 volumes:
   nfsdata:
