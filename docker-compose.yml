@@ -1,0 +1,15 @@
+services:
+  nfsdrill:
+    build: .
+    image: nfsdrill:latest
+    ports:
+      - "8000:8000"
+    environment:
+      DATA_FILE: /data/export.bin
+      BLOCK_SIZE: "128"
+    volumes:
+      - nfsdata:/data
+    restart: unless-stopped
+
+volumes:
+  nfsdata:
